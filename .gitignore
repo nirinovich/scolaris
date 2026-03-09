@@ -1,3 +1,35 @@
+# Maven target directory
+target/
+
+# Java specific
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# IDE specific
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# JavaFX runtime cache
+javafx_cachedir/
+
+# Environment variables
+.env
+
+# Miscellaneous
+.vscode/
+*.tmp
+*.swp
 .github/
 .specify/
 .vscode/

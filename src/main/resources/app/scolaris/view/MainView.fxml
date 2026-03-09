@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.controller.MainController">
+    <top>
+        <ToolBar>
+            <Label text="Scolaris - School Management" />
+        </ToolBar>
+    </top>
+    <center>
+        <Label text="Welcome to Scolaris!" />
+    </center>
+</BorderPane>
