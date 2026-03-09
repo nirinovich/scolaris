@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.auth.ui.MainLayoutController">
+    <left>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Button text="Élèves" onAction="#handleStudents" prefWidth="150" />
+            <Button text="Notes" onAction="#handleGrades" prefWidth="150" />
+            <Button text="Bulletins" onAction="#handleBulletins" prefWidth="150" />
+            <Button fx:id="paymentsButton" text="Paiements" onAction="#handlePayments" prefWidth="150" />
+            <Button fx:id="paymentOverviewButton" text="Vue d'ensemble" onAction="#handlePaymentOverview" prefWidth="150" />
+            <Button fx:id="dashboardButton" text="Tableau de bord" onAction="#handleDashboard" prefWidth="150" />
+            <Separator />
+            <Button fx:id="academicButton" text="Années scolaires" onAction="#handleAcademicYear" prefWidth="150" />
+            <Button fx:id="adminButton" text="Administration" onAction="#handleAdmin" prefWidth="150" />
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentPane" />
+    </center>
+</BorderPane>

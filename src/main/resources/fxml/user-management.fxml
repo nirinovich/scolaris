@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.scolaris.auth.ui.UserManagementController"
+      style="-fx-padding: 20;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Gestion des utilisateurs" style="-fx-font-size: 22; -fx-font-weight: bold;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Nouvel utilisateur" onAction="#handleNewUser" styleClass="accent" />
+    </HBox>
+
+    <Separator />
+
+    <!-- Users Table -->
+    <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="200" />
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="220" />
+            <TableColumn fx:id="colRole" text="Rôle" prefWidth="120" />
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100" />
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="240" />
+        </columns>
+        <placeholder>
+            <Label text="Aucun utilisateur trouvé." />
+        </placeholder>
+    </TableView>
+</VBox>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.academic.ui.AcademicYearController" spacing="10">
+    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+
+    <Label text="Gestion des Années Scolaires" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Academic Year Section -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Année:" />
+        <ComboBox fx:id="anneeCombo" prefWidth="200" />
+        <Button text="+ Nouvelle année" onAction="#handleNewAnnee" />
+        <Button text="Activer" onAction="#handleActivate" style="-fx-base: #4CAF50;" />
+    </HBox>
+
+    <Separator />
+
+    <!-- Periods Section -->
+    <Label text="Périodes" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="periodeTypeCombo" promptText="Type" prefWidth="150" />
+        <Button text="Générer périodes" onAction="#handleGeneratePeriodes" />
+    </HBox>
+    <ListView fx:id="periodesList" prefHeight="100" />
+
+    <Separator />
+
+    <!-- Classes Section -->
+    <Label text="Classes" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="classeLibelleField" promptText="Nom de la classe" prefWidth="150" />
+        <TextField fx:id="classeNiveauField" promptText="Niveau" prefWidth="100" />
+        <Button text="+ Ajouter" onAction="#handleAddClasse" />
+        <Button text="Supprimer" onAction="#handleDeleteClasse" style="-fx-base: #f44336;" />
+    </HBox>
+    <ListView fx:id="classesList" prefHeight="150" />
+
+    <Separator />
+
+    <!-- Subjects Section -->
+    <Label text="Matières (par classe)" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Classe :" />
+        <ComboBox fx:id="matiereClasseCombo" prefWidth="180" promptText="Sélectionner une classe" />
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="matiereNomField" promptText="Nom de la matière" prefWidth="180" />
+        <TextField fx:id="matiereCoefficientField" promptText="Coefficient" prefWidth="100" />
+        <ComboBox fx:id="enseignantCombo" prefWidth="180" promptText="Enseignant (optionnel)" />
+        <Button text="+ Ajouter" onAction="#handleAddMatiere" />
+        <Button text="Supprimer" onAction="#handleDeleteMatiere" style="-fx-base: #f44336;" />
+    </HBox>
+    <ListView fx:id="matieresList" prefHeight="120" />
+
+    <Label fx:id="statusLabel" textFill="green" />
+</VBox>

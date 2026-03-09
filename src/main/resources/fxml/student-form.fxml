@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentFormController" spacing="10">
+    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+
+    <Label fx:id="formTitle" text="Nouvel Élève" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Nom *" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Prénom *" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="prenomField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Date de naissance *" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <DatePicker fx:id="dateNaissancePicker" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Genre *" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <ComboBox fx:id="genreCombo" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Nom du tuteur *" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <TextField fx:id="tuteurNomField" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Contact du tuteur" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+        <TextField fx:id="tuteurContactField" GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="250" />
+
+        <Label text="Classe" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+        <ComboBox fx:id="classeCombo" GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="250" />
+    </GridPane>
+
+    <Label fx:id="errorLabel" textFill="red" />
+
+    <HBox spacing="10">
+        <Button text="Enregistrer" onAction="#handleSave" style="-fx-base: #4CAF50;" />
+        <Button text="Annuler" onAction="#handleCancel" />
+    </HBox>
+</VBox>

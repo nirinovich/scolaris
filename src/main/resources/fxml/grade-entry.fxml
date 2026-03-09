@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.grade.ui.GradeEntryController">
+    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+
+    <!-- Header -->
+    <Label text="Saisie des Notes" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    <Separator />
+
+    <!-- Selectors -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Classe :" />
+        <ComboBox fx:id="classeCombo" prefWidth="180" promptText="Sélectionner une classe" />
+        <Label text="Période :" />
+        <ComboBox fx:id="periodeCombo" prefWidth="180" promptText="Sélectionner une période" />
+        <Label text="Matière :" />
+        <ComboBox fx:id="matiereCombo" prefWidth="180" promptText="Sélectionner une matière" />
+        <Button text="Charger" onAction="#handleLoad" styleClass="accent" />
+    </HBox>
+
+    <!-- Grade Table -->
+    <TableView fx:id="gradeTable" VBox.vgrow="ALWAYS" editable="true">
+        <columns>
+            <TableColumn fx:id="eleveColumn" text="Élève" prefWidth="280" editable="false" />
+            <TableColumn fx:id="noteColumn" text="Note / 20" prefWidth="120" />
+        </columns>
+        <placeholder>
+            <Label text="Sélectionnez une classe, une période et une matière pour charger les notes." />
+        </placeholder>
+    </TableView>
+
+    <!-- Actions -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Label fx:id="statusLabel" style="-fx-text-fill: #666;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Enregistrer toutes les notes" onAction="#handleSave" styleClass="success" />
+    </HBox>
+</VBox>

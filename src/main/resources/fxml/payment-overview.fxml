@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.payment.ui.PaymentOverviewController">
+    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+
+    <!-- Header -->
+    <Label text="Aperçu des Paiements" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    <Separator />
+
+    <!-- Overview Table -->
+    <TableView fx:id="overviewTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="eleveColumn" text="Élève" prefWidth="180" />
+            <TableColumn fx:id="classeColumn" text="Classe" prefWidth="120" />
+            <TableColumn fx:id="totalDuColumn" text="Total Dû" prefWidth="120" />
+            <TableColumn fx:id="totalPayeColumn" text="Total Payé" prefWidth="120" />
+            <TableColumn fx:id="soldeColumn" text="Solde" prefWidth="120" />
+            <TableColumn fx:id="statutColumn" text="Statut" prefWidth="120" />
+        </columns>
+        <placeholder>
+            <Label text="Aucun plan de scolarité pour l'année active." />
+        </placeholder>
+    </TableView>
+
+    <!-- Summary -->
+    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 8; -fx-border-color: #ccc; -fx-border-width: 1 0 0 0;">
+        <Label fx:id="totalStudentsLabel" style="-fx-font-weight: bold;" />
+        <Label fx:id="totalCollectedLabel" style="-fx-font-weight: bold; -fx-text-fill: green;" />
+        <Label fx:id="totalOwedLabel" style="-fx-font-weight: bold; -fx-text-fill: #c00;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Rafraîchir" onAction="#handleRefresh" />
+    </HBox>
+</VBox>

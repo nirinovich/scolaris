@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.grade.ui.BulletinPreviewController">
+    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+
+    <!-- Header -->
+    <Label text="Aperçu du Bulletin" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    <Separator />
+
+    <!-- Selectors -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Classe :" />
+        <ComboBox fx:id="classeCombo" prefWidth="180" promptText="Sélectionner une classe" />
+        <Label text="Période :" />
+        <ComboBox fx:id="periodeCombo" prefWidth="180" promptText="Sélectionner une période" />
+        <Label text="Élève :" />
+        <ComboBox fx:id="eleveCombo" prefWidth="220" promptText="Sélectionner un élève" />
+        <Button text="Afficher" onAction="#handlePreview" styleClass="accent" />
+    </HBox>
+
+    <!-- Bulletin Preview -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <VBox fx:id="bulletinPane" spacing="10" style="-fx-padding: 16; -fx-background-color: white;">
+            <Label fx:id="placeholderLabel" text="Sélectionnez une classe, une période et un élève pour afficher le bulletin."
+                   style="-fx-text-fill: #999; -fx-font-style: italic;" />
+
+            <!-- Student Info -->
+            <VBox fx:id="infoPane" spacing="4" visible="false" managed="false">
+                <Label fx:id="eleveNameLabel" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+                <Label fx:id="classeLabel" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+                <Label fx:id="periodeLabel" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+            </VBox>
+
+            <!-- Grades Grid -->
+            <GridPane fx:id="gradesGrid" hgap="1" vgap="1" visible="false" managed="false"
+                      style="-fx-background-color: #bbb; -fx-padding: 1;" />
+
+            <!-- Summary -->
+            <HBox fx:id="summaryPane" spacing="20" alignment="CENTER_RIGHT" visible="false" managed="false"
+                  style="-fx-padding: 8; -fx-border-color: #29417A; -fx-border-width: 2 0 0 0;">
+                <Label fx:id="moyenneLabel" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                <Label fx:id="rangLabel" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+            </HBox>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Actions -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Label fx:id="statusLabel" style="-fx-text-fill: #666;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Exporter PDF" onAction="#handleExportPdf" styleClass="success" />
+    </HBox>
+</VBox>
