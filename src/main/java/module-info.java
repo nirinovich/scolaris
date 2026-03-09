@@ -38,6 +38,4 @@ module app.scolaris {
     opens app.scolaris.academic.model to org.hibernate.validator;
     opens app.scolaris.grade.model to org.hibernate.validator;
     opens app.scolaris.payment.model to org.hibernate.validator;
-
-    opens db.migration;
 }
