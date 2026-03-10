@@ -1,6 +1,7 @@
 package app.scolaris;
 
 import app.scolaris.infra.db.FlywayMigrator;
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -9,6 +10,9 @@ import javafx.stage.Stage;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
+        // Thème AtlantaFX (dernière version) — appliqué à toute l'application
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
+
         // Run Flyway migrations
         FlywayMigrator.migrate();
 

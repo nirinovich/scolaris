@@ -23,6 +23,7 @@ public class LoginController {
 
     @FXML
     private void handleLogin(ActionEvent event) {
+        errorLabel.setText("");
         String email = emailField.getText();
         String password = passwordField.getText();
         Optional<Utilisateur> userOpt = authService.login(email, password);

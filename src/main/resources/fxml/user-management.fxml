@@ -5,18 +5,13 @@
 
 <VBox spacing="12" xmlns:fx="http://javafx.com/fxml"
       fx:controller="app.scolaris.auth.ui.UserManagementController"
-      style="-fx-padding: 20;">
-
-    <!-- Header -->
+      style="-fx-padding: 20; -fx-background-color: -color-bg-default;">
     <HBox alignment="CENTER_LEFT" spacing="10">
         <Label text="Gestion des utilisateurs" style="-fx-font-size: 22; -fx-font-weight: bold;" />
         <Region HBox.hgrow="ALWAYS" />
         <Button text="Nouvel utilisateur" onAction="#handleNewUser" styleClass="accent" />
     </HBox>
-
     <Separator />
-
-    <!-- Users Table -->
     <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colNom" text="Nom" prefWidth="200" />

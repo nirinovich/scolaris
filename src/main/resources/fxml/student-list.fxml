@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentListController" spacing="10">
-    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
-
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentListController" spacing="10"
+      style="-fx-background-color: -color-bg-default;">
+    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
     <Label text="Gestion des Élèves" style="-fx-font-size: 18; -fx-font-weight: bold;" />
-
     <HBox spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" promptText="Rechercher par nom ou prénom..." prefWidth="250" />
         <ComboBox fx:id="classeFilter" promptText="Filtrer par classe" prefWidth="200" />
         <ComboBox fx:id="statutFilter" promptText="Filtrer par statut" prefWidth="150" />
         <Button text="Rechercher" onAction="#handleSearch" />
         <Region HBox.hgrow="ALWAYS" />
-        <Button text="+ Nouveau" onAction="#handleNew" style="-fx-base: #2196F3;" />
+        <Button text="+ Nouveau" onAction="#handleNew" styleClass="accent" />
     </HBox>
-
     <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colNom" text="Nom" prefWidth="150" />

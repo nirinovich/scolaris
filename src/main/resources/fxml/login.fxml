@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.auth.ui.LoginController" hgap="10" vgap="10" alignment="CENTER">
-    <Label text="Email:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-    <TextField fx:id="emailField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
-    <Label text="Mot de passe:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-    <PasswordField fx:id="passwordField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
-    <Button text="Connexion" onAction="#handleLogin" GridPane.rowIndex="2" GridPane.columnIndex="1" />
-    <Label fx:id="errorLabel" textFill="red" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="2" />
-</GridPane>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.auth.ui.LoginController"
+           style="-fx-background-color: -color-bg-default;">
+    <VBox alignment="CENTER" spacing="24" style="-fx-padding: 40;">
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 32; -fx-background-color: -color-bg-subtle; -fx-background-radius: 8;">
+            <Label text="Scolaris" style="-fx-font-size: 28; -fx-font-weight: bold;" />
+            <Label text="Connexion" style="-fx-font-size: 14; -fx-text-fill: -color-fg-muted;" />
+            <Separator style="-fx-padding: 8 0;" />
+            <GridPane hgap="12" vgap="12" alignment="CENTER">
+                <Label text="Email" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="emailField" promptText="admin@scolaris.local" prefWidth="280" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Mot de passe" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <PasswordField fx:id="passwordField" promptText="••••••••" prefWidth="280" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Button text="Connexion" onAction="#handleLogin" styleClass="accent" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.halignment="RIGHT" />
+            </GridPane>
+            <Label fx:id="errorLabel" style="-fx-text-fill: -color-danger-fg; -fx-font-size: 12;" wrapText="true" />
+        </VBox>
+    </VBox>
+</StackPane>

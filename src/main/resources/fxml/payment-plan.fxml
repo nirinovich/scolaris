@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
-<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.payment.ui.TuitionPlanController">
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.payment.ui.TuitionPlanController"
+      style="-fx-background-color: -color-bg-default;">
     <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
-
-    <!-- Header -->
     <Label text="Plan de Scolarité" style="-fx-font-size: 20; -fx-font-weight: bold;" />
     <Separator />
-
-    <!-- Student Selector -->
     <HBox spacing="12" alignment="CENTER_LEFT">
         <Label text="Classe :" />
         <ComboBox fx:id="classeCombo" prefWidth="180" promptText="Sélectionner une classe" />
@@ -18,14 +15,9 @@
         <ComboBox fx:id="eleveCombo" prefWidth="220" promptText="Sélectionner un élève" />
         <Button text="Charger" onAction="#handleLoad" styleClass="accent" />
     </HBox>
-
     <Separator />
-
-    <!-- Plan Details -->
     <VBox fx:id="planPane" spacing="10" visible="false" managed="false">
         <Label fx:id="planInfoLabel" style="-fx-font-size: 14; -fx-font-weight: bold;" />
-
-        <!-- New Plan Form (hidden when plan exists) -->
         <VBox fx:id="newPlanPane" spacing="8">
             <HBox spacing="12" alignment="CENTER_LEFT">
                 <Label text="Montant total :" />
@@ -39,8 +31,6 @@
             </HBox>
             <Button text="Créer le plan" onAction="#handleCreatePlan" styleClass="success" />
         </VBox>
-
-        <!-- Existing Plan: Instalments -->
         <VBox fx:id="echeancesPane" spacing="8" visible="false" managed="false">
             <Label text="Échéances" style="-fx-font-size: 14; -fx-font-weight: bold;" />
             <TableView fx:id="echeancesTable" prefHeight="200">
@@ -52,15 +42,13 @@
                     <TableColumn fx:id="echStatutColumn" text="Statut" prefWidth="120" />
                 </columns>
             </TableView>
-
             <HBox spacing="12" alignment="CENTER_LEFT">
-                <Label fx:id="balanceLabel" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #29417A;" />
+                <Label fx:id="balanceLabel" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: -color-accent-emphasis;" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Button text="Enregistrer un versement" onAction="#handleAddPayment" styleClass="accent" />
                 <Button text="Exporter PDF" onAction="#handleExportPaymentPdf" />
             </HBox>
         </VBox>
     </VBox>
-
-    <Label fx:id="statusLabel" style="-fx-text-fill: #666;" />
+    <Label fx:id="statusLabel" style="-fx-text-fill: -color-fg-muted;" />
 </VBox>
