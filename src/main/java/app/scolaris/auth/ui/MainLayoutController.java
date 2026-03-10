@@ -68,7 +68,8 @@ public class MainLayoutController {
             btnAcademic.setManaged(false);
         }
 
-        loadView(STUDENT_LIST);
+        // Default landing: Dashboard (top priority "Pulse")
+        loadView(DASHBOARD);
     }
 
     @FXML

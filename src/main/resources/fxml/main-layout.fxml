@@ -9,13 +9,13 @@
         <VBox fx:id="sidebar" styleClass="sidebar" spacing="0">
             <Label text="Scolaris" styleClass="title" />
             <Separator />
-            <Label text="PRINCIPAL" styleClass="sidebar-section-label" />
+            <Label text="Principale" styleClass="sidebar-section-label" />
+            <Button fx:id="btnDashboard" text="Tableau de bord" onAction="#handleDashboard" styleClass="nav-btn" />
+            <Button fx:id="btnPaymentOverview" text="Vue d'ensemble" onAction="#handlePaymentOverview" styleClass="nav-btn" />
             <Button fx:id="btnStudents" text="Élèves" onAction="#handleStudents" styleClass="nav-btn" />
             <Button fx:id="btnGrades" text="Notes" onAction="#handleGrades" styleClass="nav-btn" />
             <Button fx:id="btnBulletins" text="Bulletins" onAction="#handleBulletins" styleClass="nav-btn" />
             <Button fx:id="btnPayments" text="Paiements" onAction="#handlePayments" styleClass="nav-btn" />
-            <Button fx:id="btnPaymentOverview" text="Vue d'ensemble" onAction="#handlePaymentOverview" styleClass="nav-btn" />
-            <Button fx:id="btnDashboard" text="Tableau de bord" onAction="#handleDashboard" styleClass="nav-btn" />
             <Region VBox.vgrow="ALWAYS" />
             <Separator />
             <Label text="CONFIGURATION" styleClass="sidebar-section-label" />
