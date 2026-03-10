@@ -3,47 +3,50 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="16" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="app.scolaris.dashboard.DashboardController"
-      style="-fx-padding: 20; -fx-background-color: -color-bg-default;">
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <Label text="Tableau de bord" style="-fx-font-size: 22; -fx-font-weight: bold;" />
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.dashboard.DashboardController"
+     styleClass="page-container" spacing="0" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="32" left="32" /></padding>
+    <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-padding: 0 0 20 0;">
+        <VBox spacing="4">
+            <Label text="Tableau de bord" styleClass="page-title" />
+            <Label text="Vue d'ensemble de l'établissement" styleClass="page-subtitle" />
+        </VBox>
         <Region HBox.hgrow="ALWAYS" />
         <Button text="Rafraîchir" onAction="#handleRefresh" styleClass="accent" />
     </HBox>
-    <Separator />
-    <HBox spacing="16" alignment="CENTER_LEFT">
-        <VBox styleClass="card" spacing="4" style="-fx-padding: 16; -fx-background-color: -color-accent-subtle; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 0 0 24 0;">
+        <VBox styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: -color-accent-subtle; -fx-background-radius: 8;">
             <Label text="Élèves inscrits" style="-fx-font-size: 13; -fx-text-fill: -color-fg-muted;" />
-            <Label fx:id="lblEnrollment" text="—" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: -color-accent-emphasis;" />
+            <Label fx:id="lblEnrollment" text="—" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: -color-accent-emphasis;" />
             <Label text="année en cours" style="-fx-font-size: 11; -fx-text-fill: -color-fg-muted;" />
         </VBox>
-        <VBox styleClass="card" spacing="4" style="-fx-padding: 16; -fx-background-color: -color-success-subtle; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: -color-success-subtle; -fx-background-radius: 8;">
             <Label text="Taux de recouvrement" style="-fx-font-size: 13; -fx-text-fill: -color-fg-muted;" />
-            <Label fx:id="lblCollectionRate" text="—" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: -color-success-emphasis;" />
+            <Label fx:id="lblCollectionRate" text="—" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: -color-success-emphasis;" />
             <Label text="scolarité encaissée" style="-fx-font-size: 11; -fx-text-fill: -color-fg-muted;" />
         </VBox>
-        <VBox styleClass="card" spacing="4" style="-fx-padding: 16; -fx-background-color: -color-warning-subtle; -fx-background-radius: 8; -fx-cursor: hand;"
-              onMouseClicked="#handleOverdueClick" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card-panel" spacing="6" onMouseClicked="#handleOverdueClick" HBox.hgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: -color-warning-subtle; -fx-background-radius: 8; -fx-cursor: hand;">
             <Label text="Retards de paiement" style="-fx-font-size: 13; -fx-text-fill: -color-fg-muted;" />
-            <Label fx:id="lblOverdue" text="—" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: -color-warning-emphasis;" />
+            <Label fx:id="lblOverdue" text="—" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: -color-warning-emphasis;" />
             <Label text="élèves concernés" style="-fx-font-size: 11; -fx-text-fill: -color-fg-muted;" />
         </VBox>
-        <VBox styleClass="card" spacing="4" style="-fx-padding: 16; -fx-background-color: -color-danger-subtle; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: -color-danger-subtle; -fx-background-radius: 8;">
             <Label text="Notes manquantes" style="-fx-font-size: 13; -fx-text-fill: -color-fg-muted;" />
-            <Label fx:id="lblMissingGrades" text="—" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: -color-danger-emphasis;" />
+            <Label fx:id="lblMissingGrades" text="—" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: -color-danger-emphasis;" />
             <Label text="notes à saisir" style="-fx-font-size: 11; -fx-text-fill: -color-fg-muted;" />
         </VBox>
     </HBox>
-    <Label text="Moyennes par classe" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-padding: 8 0 0 0;" />
-    <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colClasseNom" text="Classe" prefWidth="200" />
-            <TableColumn fx:id="colStudentCount" text="Effectif" prefWidth="100" />
-            <TableColumn fx:id="colAvgGrade" text="Moyenne générale" prefWidth="160" />
-        </columns>
-        <placeholder>
-            <Label text="Aucune classe pour l'année active." />
-        </placeholder>
-    </TableView>
+    <Label text="Moyennes par classe" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-padding: 0 0 12 0;" />
+    <VBox styleClass="card-panel" VBox.vgrow="ALWAYS" style="-fx-padding: 16;">
+        <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colClasseNom" text="Classe" prefWidth="200" />
+                <TableColumn fx:id="colStudentCount" text="Effectif" prefWidth="100" />
+                <TableColumn fx:id="colAvgGrade" text="Moyenne générale" prefWidth="160" />
+            </columns>
+            <placeholder>
+                <Label text="Aucune classe pour l'année active." style="-fx-text-fill: -color-fg-muted;" />
+            </placeholder>
+        </TableView>
+    </VBox>
 </VBox>

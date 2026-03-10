@@ -3,29 +3,34 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentFormController" spacing="12"
-      style="-fx-background-color: -color-bg-default;">
-    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
-    <Label fx:id="formTitle" text="Nouvel Élève" style="-fx-font-size: 16; -fx-font-weight: bold;" />
-    <GridPane hgap="12" vgap="10">
-        <Label text="Nom *" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-        <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Prénom *" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-        <TextField fx:id="prenomField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Date de naissance *" GridPane.rowIndex="2" GridPane.columnIndex="0" />
-        <DatePicker fx:id="dateNaissancePicker" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Genre *" GridPane.rowIndex="3" GridPane.columnIndex="0" />
-        <ComboBox fx:id="genreCombo" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Nom du tuteur *" GridPane.rowIndex="4" GridPane.columnIndex="0" />
-        <TextField fx:id="tuteurNomField" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Contact du tuteur" GridPane.rowIndex="5" GridPane.columnIndex="0" />
-        <TextField fx:id="tuteurContactField" GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="280" />
-        <Label text="Classe" GridPane.rowIndex="6" GridPane.columnIndex="0" />
-        <ComboBox fx:id="classeCombo" GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="280" />
-    </GridPane>
-    <Label fx:id="errorLabel" style="-fx-text-fill: -color-danger-fg;" wrapText="true" />
-    <HBox spacing="10">
-        <Button text="Enregistrer" onAction="#handleSave" styleClass="success" />
-        <Button text="Annuler" onAction="#handleCancel" />
-    </HBox>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentFormController"
+     styleClass="page-container" spacing="0" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="32" left="32" /></padding>
+    <VBox styleClass="page-header" spacing="4">
+        <Label fx:id="formTitle" text="Nouvel élève" styleClass="page-title" />
+        <Label text="Renseigner les informations de l'élève" styleClass="page-subtitle" />
+    </VBox>
+    <VBox styleClass="card-panel" spacing="20" style="-fx-padding: 24;">
+        <GridPane hgap="16" vgap="12">
+            <Label text="Nom *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Prénom *" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <TextField fx:id="prenomField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Date de naissance *" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+            <DatePicker fx:id="dateNaissancePicker" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Genre *" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+            <ComboBox fx:id="genreCombo" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Nom du tuteur *" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+            <TextField fx:id="tuteurNomField" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Contact du tuteur" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+            <TextField fx:id="tuteurContactField" GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="300" />
+            <Label text="Classe" styleClass="form-label" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+            <ComboBox fx:id="classeCombo" GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="300" />
+        </GridPane>
+        <Label fx:id="errorLabel" style="-fx-text-fill: -color-danger-fg;" wrapText="true" />
+        <HBox styleClass="form-actions" spacing="12">
+            <Button text="Enregistrer" onAction="#handleSave" styleClass="success" />
+            <Button text="Annuler" onAction="#handleCancel" />
+        </HBox>
+    </VBox>
 </VBox>

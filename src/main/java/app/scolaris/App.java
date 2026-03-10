@@ -4,6 +4,7 @@ import app.scolaris.infra.db.FlywayMigrator;
 import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -17,7 +18,9 @@ public class App extends Application {
         FlywayMigrator.migrate();
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
-        Scene scene = new Scene(loader.load());
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        scene.getStylesheets().add(App.class.getResource("/css/app.css").toExternalForm());
         stage.setTitle("Scolaris - Connexion");
         stage.setScene(scene);
         stage.show();

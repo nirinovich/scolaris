@@ -3,41 +3,45 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentDetailController" spacing="10"
-      style="-fx-background-color: -color-bg-default;">
-    <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
-    <HBox spacing="10" alignment="CENTER_LEFT">
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.student.ui.StudentDetailController"
+     styleClass="page-container" spacing="0" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="32" left="32" /></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 20 0;">
         <Button text="← Retour" onAction="#handleBack" />
-        <Label fx:id="studentName" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+        <Label fx:id="studentName" styleClass="page-title" />
         <Region HBox.hgrow="ALWAYS" />
         <Button text="Modifier" onAction="#handleEdit" />
         <Button text="Archiver" onAction="#handleArchive" styleClass="accent" />
-        <Button text="Transférer" onAction="#handleTransfer" styleClass="accent" />
+        <Button text="Transférer" onAction="#handleTransfer" />
     </HBox>
-    <GridPane hgap="10" vgap="8" style="-fx-padding: 16; -fx-background-color: -color-bg-subtle; -fx-background-radius: 8; -fx-border-color: -color-border-default; -fx-border-radius: 8;">
-        <Label text="Nom:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-        <Label fx:id="lblNom" GridPane.rowIndex="0" GridPane.columnIndex="1" />
-        <Label text="Prénom:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-        <Label fx:id="lblPrenom" GridPane.rowIndex="1" GridPane.columnIndex="1" />
-        <Label text="Date de naissance:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0" />
-        <Label fx:id="lblDateNaissance" GridPane.rowIndex="2" GridPane.columnIndex="1" />
-        <Label text="Genre:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0" />
-        <Label fx:id="lblGenre" GridPane.rowIndex="3" GridPane.columnIndex="1" />
-        <Label text="Statut:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0" />
-        <Label fx:id="lblStatut" GridPane.rowIndex="4" GridPane.columnIndex="1" />
-        <Label text="Tuteur:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0" />
-        <Label fx:id="lblTuteur" GridPane.rowIndex="5" GridPane.columnIndex="1" />
-        <Label text="Classe actuelle:" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0" />
-        <Label fx:id="lblClasse" GridPane.rowIndex="6" GridPane.columnIndex="1" />
-    </GridPane>
-    <TabPane VBox.vgrow="ALWAYS">
+    <VBox styleClass="card-panel" spacing="16" style="-fx-padding: 24;">
+        <GridPane hgap="16" vgap="10">
+            <Label text="Nom:" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <Label fx:id="lblNom" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+            <Label text="Prénom:" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <Label fx:id="lblPrenom" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+            <Label text="Date de naissance:" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+            <Label fx:id="lblDateNaissance" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+            <Label text="Genre:" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+            <Label fx:id="lblGenre" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+            <Label text="Statut:" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+            <Label fx:id="lblStatut" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+            <Label text="Tuteur:" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+            <Label fx:id="lblTuteur" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+            <Label text="Classe actuelle:" styleClass="form-label" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+            <Label fx:id="lblClasse" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+        </GridPane>
+    </VBox>
+    <TabPane VBox.vgrow="ALWAYS" style="-fx-padding: 24 0 0 0;">
         <Tab text="Notes" closable="false">
-            <Label text="Les notes seront affichées ici." style="-fx-padding: 20;" />
+            <VBox alignment="CENTER" style="-fx-padding: 40;">
+                <Label text="Les notes seront affichées ici." style="-fx-text-fill: -color-fg-muted;" />
+            </VBox>
         </Tab>
         <Tab text="Paiements" closable="false">
-            <VBox spacing="8" style="-fx-padding: 16;">
+            <VBox spacing="12" style="-fx-padding: 24;">
                 <Label fx:id="paymentPlanLabel" style="-fx-font-size: 14; -fx-font-weight: bold;" text="Chargement..." />
-                <TableView fx:id="paymentTable" prefHeight="200">
+                <TableView fx:id="paymentTable" prefHeight="220">
                     <columns>
                         <TableColumn fx:id="payDateColumn" text="Date" prefWidth="120" />
                         <TableColumn fx:id="payMontantColumn" text="Montant" prefWidth="120" />
@@ -46,7 +50,7 @@
                         <TableColumn fx:id="payStatutColumn" text="Statut" prefWidth="120" />
                     </columns>
                     <placeholder>
-                        <Label text="Aucun plan de scolarité pour cet élève." />
+                        <Label text="Aucun plan de scolarité pour cet élève." style="-fx-text-fill: -color-fg-muted;" />
                     </placeholder>
                 </TableView>
                 <Label fx:id="paymentBalanceLabel" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: -color-accent-emphasis;" />

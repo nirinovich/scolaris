@@ -3,25 +3,29 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="12" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="app.scolaris.auth.ui.UserManagementController"
-      style="-fx-padding: 20; -fx-background-color: -color-bg-default;">
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <Label text="Gestion des utilisateurs" style="-fx-font-size: 22; -fx-font-weight: bold;" />
-        <Region HBox.hgrow="ALWAYS" />
-        <Button text="Nouvel utilisateur" onAction="#handleNewUser" styleClass="accent" />
-    </HBox>
-    <Separator />
-    <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colNom" text="Nom" prefWidth="200" />
-            <TableColumn fx:id="colEmail" text="Email" prefWidth="220" />
-            <TableColumn fx:id="colRole" text="Rôle" prefWidth="120" />
-            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100" />
-            <TableColumn fx:id="colActions" text="Actions" prefWidth="240" />
-        </columns>
-        <placeholder>
-            <Label text="Aucun utilisateur trouvé." />
-        </placeholder>
-    </TableView>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.scolaris.auth.ui.UserManagementController"
+     styleClass="page-container" spacing="24" VBox.vgrow="ALWAYS">
+    <padding><Insets top="24" right="32" bottom="32" left="32" /></padding>
+    <VBox styleClass="page-header" spacing="4">
+        <Label text="Gestion des utilisateurs" styleClass="page-title" />
+        <Label text="Comptes et rôles (Admin / Enseignant)" styleClass="page-subtitle" />
+    </VBox>
+    <VBox styleClass="card-panel" spacing="16" VBox.vgrow="ALWAYS">
+        <HBox styleClass="toolbar" alignment="CENTER_LEFT">
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="+ Nouvel utilisateur" onAction="#handleNewUser" styleClass="accent" />
+        </HBox>
+        <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="200" />
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="220" />
+                <TableColumn fx:id="colRole" text="Rôle" prefWidth="120" />
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="100" />
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="240" />
+            </columns>
+            <placeholder>
+                <Label text="Aucun utilisateur trouvé." style="-fx-text-fill: -color-fg-muted;" />
+            </placeholder>
+        </TableView>
+    </VBox>
 </VBox>
