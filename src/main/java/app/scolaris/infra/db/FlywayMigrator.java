@@ -10,7 +10,7 @@ public class FlywayMigrator {
         String url = resolveDbUrl();
         Flyway flyway = Flyway.configure(FlywayMigrator.class.getClassLoader())
                 .dataSource(url, "", "")
-                .locations("classpath:db/migration")
+                .locations("classpath:db-migration")
                 .load();
         flyway.migrate();
     }
